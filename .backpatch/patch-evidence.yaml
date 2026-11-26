@@ -1,6 +1,6 @@
 schema: osera-patch-evidence/0.1.0
 producer: moderne
-release: 2.12.7.1-backpatch-00001
+release: 2.12.7.1-backpatch-00002
 baseline: v2.12.7+backpatch.baseline
 fixes:
   - cve: CVE-2025-49128
@@ -10,12 +10,20 @@ fixes:
     basis: adapted
     artifacts:
       - com.fasterxml.jackson.core:jackson-core
-    note: New in this release; ported onto 2.12.7; fixed at 2.12.7.1-backpatch-00001 (backpatch-jackson-core@005c2a1..22a705b).
+    note: Carried from 2.12.7.1-backpatch-00001; ported onto 2.12.7; fixed at 2.12.7.1-backpatch-00001 (backpatch-jackson-core@005c2a1..22a705b).
+  - cve: CVE-2025-52999
+    upstream_fix_url: https://github.com/FasterXML/jackson-core/commit/54f78a9cff5e3bace1cf8042ac1b4c3785dc9f5e
+    advisory_url: https://nvd.nist.gov/vuln/detail/CVE-2025-52999
+    patch_commit_url: https://github.com/moderne-backpatch-alliance/backpatch-jackson-core/commit/8b55a63
+    basis: adapted
+    artifacts:
+      - com.fasterxml.jackson.core:jackson-core
+    note: New in this release; ported onto 2.12.7; fixed at 2.12.7.1-backpatch-00002 (backpatch-jackson-core@8b55a63).
 tests:
-  commit: 22a705bbbae6131ca4fa5fbcdcbdf0a133e6c5e3
+  commit: 8b55a63bf8a0289e0da0fa3cf83d2430117cbfef
   command: mvn -B -T1  -Dmaven.test.failure.ignore=true clean test
   runtime: openjdk version 1.8.0_382, Apache Maven 3.9.16
-  report: jackson-core-2.12.7.1-backpatch-00001-tests.zip
-  report_sha256: 9911c0f5a6c70bc9e2c8ec886fcdab60440778ed175fed44d60fadb3df7b58a4
+  report: jackson-core-2.12.7.1-backpatch-00002-tests.zip
+  report_sha256: e64cfc112a5c9d0e7de0ecde6d968a1884a914c0cc9c04467d7ae1fbab343dca
   result: pass
-  note: 915 tests at the patch commit, 0 of them skipped by the suite, 0 failed, 0 errors.
+  note: 916 tests at the patch commit, 0 of them skipped by the suite, 0 failed, 0 errors.
