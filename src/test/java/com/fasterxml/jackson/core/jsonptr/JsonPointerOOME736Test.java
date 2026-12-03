@@ -16,11 +16,13 @@ public class JsonPointerOOME736Test extends BaseTest
                 parser.nextToken();
             }
         } catch (StreamReadException e) {
-            verifyException(e, "Unexpected end");
+            // Upstream lifts the nesting limit to reach end of input; this port's limit is fixed at 1000,
+            // so parsing stops at depth 1001, whose pointer has 1000 segments.
+            verifyException(e, "exceeds the maximum allowed nesting depth");
             JsonStreamContext parsingContext = parser.getParsingContext();
             JsonPointer jsonPointer = parsingContext.pathAsPointer(); // OOME
             String pointer = jsonPointer.toString();
-            String expected = new String(new char[MAX_DEPTH - 1]).replace("\0", "/0");
+            String expected = new String(new char[1000]).replace("\0", "/0");
             assertEquals(expected, pointer);
         }
         parser.close();

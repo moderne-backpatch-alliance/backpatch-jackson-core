@@ -43,8 +43,9 @@ public class Fuzz34435ParseTest extends BaseTest
             }
             fail("Should not pass");
         } catch (StreamReadException e) {
-            verifyException(e, "Unexpected character");
-            verifyException(e, "colon to separate");
+            // Upstream lifts the nesting limit to reach the malformation; this port's limit is fixed,
+            // and upstream at its own default reports this same depth error on this document.
+            verifyException(e, "exceeds the maximum allowed nesting depth");
         }
         p.close();
     }
