@@ -1,6 +1,6 @@
 schema: osera-patch-evidence/0.1.0
 producer: moderne
-release: 2.15.4.1-backpatch-00024
+release: 2.15.4.1-backpatch-00025
 baseline: v2.15.4+backpatch.baseline
 fixes:
   - cve: CVE-2026-18401
@@ -197,12 +197,11 @@ fixes:
     basis: adapted
     artifacts:
       - com.fasterxml.jackson.core:jackson-databind
-    note: New in this release; ported onto 2.15.4; fixed at 2.15.4.1-backpatch-00024 (backpatch-jackson-databind@1c87599).
+    note: Carried from 2.15.4.1-backpatch-00024; ported onto 2.15.4; fixed at 2.15.4.1-backpatch-00024 (backpatch-jackson-databind@1c87599).
 tests:
-  commit: 88d0598a3d88135a896fde42ec452b5e6116ab1d
+  commit: c0f1ae4b6a55ded06ad64e44d700a479f6f67ef1
   command: none in this repository
   runtime: none, no build or test ran for this release
-  report: jackson-databind-2.15.4.1-backpatch-00024-tests.zip
-  report_sha256: 5dade0013b86fc07668b89357db9390107776866b7d3fc1c66495fe957952d3b
+  report: carried, see the evidence of the release named in the note
   result: pass
-  note: this release changes only the versions this repository pins, nothing ran here; its test provenance is CVE-2026-110879 carried by moderne-backpatch-alliance/backpatch-jackson-databind at v2.15.4.1-backpatch-00024, whose .backpatch/patch-evidence.yaml records the tests that ran
+  note: "this release is a tooling update, it carries no new fix, nothing ran here; its test provenance is tooling-2026-12-06-jackson-2.15: a tooling update of moderne-backpatch-alliance/backpatch-jackson-bom at v2.15.4.1-backpatch-00024, whose .backpatch/patch-evidence.yaml says what ran"
