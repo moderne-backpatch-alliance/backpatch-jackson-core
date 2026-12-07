@@ -1,6 +1,6 @@
 schema: osera-patch-evidence/0.1.0
 producer: moderne
-release: 2.15.4.1-backpatch-00025
+release: 2.15.4.1-backpatch-00026
 baseline: v2.15.4+backpatch.baseline
 fixes:
   - cve: CVE-2026-18401
@@ -181,7 +181,7 @@ fixes:
     basis: adapted
     artifacts:
       - com.fasterxml.jackson.dataformat:jackson-dataformat-smile
-    note: Carried from 2.15.4.1-backpatch-00022; ported onto 2.15.4; fixed at 2.15.4.1-backpatch-00022 (backpatch-jackson-dataformats-binary@e708bdb).
+    note: Carried from 2.15.4.1-backpatch-00022; a superseded fix, ported onto 2.15.4 at 2.15.4.1-backpatch-00022 (backpatch-jackson-dataformats-binary@e708bdb).
   - cve: CVE-2026-106554
     upstream_fix_url: https://github.com/FasterXML/jackson-dataformats-binary/commit/5455b685970c068b33d706878922572e4a61e9ae
     advisory_url: https://nvd.nist.gov/vuln/detail/CVE-2026-106554
@@ -198,10 +198,18 @@ fixes:
     artifacts:
       - com.fasterxml.jackson.core:jackson-databind
     note: Carried from 2.15.4.1-backpatch-00024; ported onto 2.15.4; fixed at 2.15.4.1-backpatch-00024 (backpatch-jackson-databind@1c87599).
+  - cve: CVE-2026-104895
+    upstream_fix_url: https://github.com/FasterXML/jackson-dataformats-binary/commit/0a2cbbb693065ead271326f7eaaf9304c47941a2
+    advisory_url: https://nvd.nist.gov/vuln/detail/CVE-2026-104895
+    patch_commit_url: https://github.com/moderne-backpatch-alliance/backpatch-jackson-dataformats-binary/commit/e708bdb
+    basis: adapted
+    artifacts:
+      - com.fasterxml.jackson.dataformat:jackson-dataformat-smile
+    note: Carried from 2.15.4.1-backpatch-00025; ported onto 2.15.4; fixed at 2.15.4.1-backpatch-00025 (backpatch-jackson-dataformats-binary@e708bdb).
 tests:
-  commit: c0f1ae4b6a55ded06ad64e44d700a479f6f67ef1
+  commit: a5e6c431e841fc08c5dd6eae1fe0635fe8f770ae
   command: none in this repository
   runtime: none, no build or test ran for this release
   report: carried, see the evidence of the release named in the note
   result: pass
-  note: "this release is a tooling update, it carries no new fix, nothing ran here; its test provenance is tooling-2026-12-06-jackson-2.15: a tooling update of moderne-backpatch-alliance/backpatch-jackson-bom at v2.15.4.1-backpatch-00024, whose .backpatch/patch-evidence.yaml says what ran"
+  note: "this release is a tooling update, it carries no new fix, nothing ran here; its test provenance is tooling-2026-12-07-jackson-2.15: a tooling update of moderne-backpatch-alliance/backpatch-jackson-bom at v2.15.4.1-backpatch-00025, whose .backpatch/patch-evidence.yaml says what ran"
