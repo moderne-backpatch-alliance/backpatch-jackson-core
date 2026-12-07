@@ -1,6 +1,6 @@
 schema: osera-patch-evidence/0.1.0
 producer: moderne
-release: 2.14.3.1-backpatch-00003
+release: 2.14.3.1-backpatch-00004
 baseline: v2.14.3+backpatch.baseline
 fixes:
   - cve: CVE-2025-52999
@@ -26,12 +26,20 @@ fixes:
     basis: adapted
     artifacts:
       - com.fasterxml.jackson.core:jackson-databind
-    note: New in this release; ported onto 2.14.3; fixed at 2.14.3.1-backpatch-00003 (backpatch-jackson-databind@c65d65c).
+    note: Carried from 2.14.3.1-backpatch-00003; ported onto 2.14.3; fixed at 2.14.3.1-backpatch-00003 (backpatch-jackson-databind@c65d65c).
+  - cve: CVE-2026-54514
+    upstream_fix_url: https://github.com/FasterXML/jackson-databind/commit/1f5a1037b1e9e05920e755cb35f198bcd46667e4
+    advisory_url: https://nvd.nist.gov/vuln/detail/CVE-2026-54514
+    patch_commit_url: https://github.com/moderne-backpatch-alliance/backpatch-jackson-databind/compare/9f79ec4~1...42bbcac
+    basis: adapted
+    artifacts:
+      - com.fasterxml.jackson.core:jackson-databind
+    note: New in this release; ported onto 2.14.3; fixed at 2.14.3.1-backpatch-00004 (backpatch-jackson-databind@9f79ec4..42bbcac).
 tests:
-  commit: 0b0c8d2b0da44f4627962f8ff231f9869cfca150
+  commit: 4813151a737ff65f638cf54ed5216ff299f30c2c
   command: none in this repository
   runtime: none, no build or test ran for this release
-  report: jackson-databind-2.14.3.1-backpatch-00003-tests.zip
-  report_sha256: 3940a3c8a0b1bd2d5f6c840f6bec8fa16384bb6f6c14ce39f2547767eb14468c
+  report: jackson-databind-2.14.3.1-backpatch-00004-tests.zip
+  report_sha256: 075092665a3cd2f4d3a3da6a9b723c095f096249cd92f27bbfa78854b5e3ac38
   result: pass
-  note: this release changes only the versions this repository pins, nothing ran here; its test provenance is CVE-2026-54512 carried by moderne-backpatch-alliance/backpatch-jackson-databind at v2.14.3.1-backpatch-00003, whose .backpatch/patch-evidence.yaml records the tests that ran
+  note: this release changes only the versions this repository pins, nothing ran here; its test provenance is CVE-2026-54514 carried by moderne-backpatch-alliance/backpatch-jackson-databind at v2.14.3.1-backpatch-00004, whose .backpatch/patch-evidence.yaml records the tests that ran
