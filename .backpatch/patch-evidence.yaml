@@ -1,6 +1,6 @@
 schema: osera-patch-evidence/0.1.0
 producer: moderne
-release: 2.12.7.1-backpatch-00004
+release: 2.12.7.1-backpatch-00005
 baseline: v2.12.7+backpatch.baseline
 fixes:
   - cve: CVE-2025-49128
@@ -34,12 +34,20 @@ fixes:
     basis: adapted
     artifacts:
       - com.fasterxml.jackson.core:jackson-core
-    note: New in this release; ported onto 2.12.7; fixed at 2.12.7.1-backpatch-00004 (backpatch-jackson-core@09198ef).
+    note: Carried from 2.12.7.1-backpatch-00004; ported onto 2.12.7; fixed at 2.12.7.1-backpatch-00004 (backpatch-jackson-core@09198ef).
+  - cve: CVE-2026-50193
+    upstream_fix_url: https://github.com/FasterXML/jackson-databind/compare/396af5f23409cd1cde542d59e2b73134678674ea...a1fa4ae4ecf5cee16da465985f135f3e81816f8c
+    advisory_url: https://nvd.nist.gov/vuln/detail/CVE-2026-50193
+    patch_commit_url: https://github.com/moderne-backpatch-alliance/backpatch-jackson-databind/commit/ece2115
+    basis: adapted
+    artifacts:
+      - com.fasterxml.jackson.core:jackson-databind
+    note: New in this release; ported onto 2.12.7; fixed at 2.12.7.2.1-backpatch-00005 (backpatch-jackson-databind@ece2115).
 tests:
-  commit: 09198ef3bde927eac0e6782cca776936755e632a
-  command: mvn -B -T1  -Dmaven.test.failure.ignore=true clean test
-  runtime: openjdk version 1.8.0_382, Apache Maven 3.9.16
-  report: jackson-core-2.12.7.1-backpatch-00004-tests.zip
-  report_sha256: 971fce97d42dc3138689e805f0aca29d5054d222036de72fd596b007e89e7ece
+  commit: 8bc5c28d190684511a2bef650fd668d129d4ff5e
+  command: none in this repository
+  runtime: none, no build or test ran for this release
+  report: jackson-databind-2.12.7.2.1-backpatch-00005-tests.zip
+  report_sha256: 958dd244ca9fd8780607c0f7198cac8203e6a0ad3cf7b4545a11e01e880d1f9f
   result: pass
-  note: 921 tests at the patch commit, 0 of them skipped by the suite, 0 failed, 0 errors.
+  note: this release changes only the versions this repository pins, nothing ran here; its test provenance is CVE-2026-50193 carried by moderne-backpatch-alliance/backpatch-jackson-databind at v2.12.7.2.1-backpatch-00005, whose .backpatch/patch-evidence.yaml records the tests that ran
