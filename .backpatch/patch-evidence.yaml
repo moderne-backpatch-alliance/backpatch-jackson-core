@@ -1,6 +1,6 @@
 schema: osera-patch-evidence/0.1.0
 producer: moderne
-release: 2.12.7.1-backpatch-00013
+release: 2.12.7.1-backpatch-00014
 baseline: v2.12.7+backpatch.baseline
 fixes:
   - cve: CVE-2025-49128
@@ -106,12 +106,20 @@ fixes:
     basis: backport
     artifacts:
       - com.fasterxml.jackson.core:jackson-databind
-    note: New in this release; ported onto 2.12.7; fixed at 2.12.7.2.1-backpatch-00013 (backpatch-jackson-databind@e05ef85).
+    note: Carried from 2.12.7.1-backpatch-00013; ported onto 2.12.7; fixed at 2.12.7.2.1-backpatch-00013 (backpatch-jackson-databind@e05ef85).
+  - cve: CVE-2026-91776
+    upstream_fix_url: https://github.com/FasterXML/jackson-databind/commit/2870d1d6dc1b7e1c07ee11dd5b04ab71cddbb577
+    advisory_url: https://nvd.nist.gov/vuln/detail/CVE-2026-91776
+    patch_commit_url: https://github.com/moderne-backpatch-alliance/backpatch-jackson-databind/commit/da24fa4
+    basis: adapted
+    artifacts:
+      - com.fasterxml.jackson.core:jackson-databind
+    note: New in this release; ported onto 2.12.7; fixed at 2.12.7.2.1-backpatch-00014 (backpatch-jackson-databind@da24fa4).
 tests:
-  commit: e910697941029725159d2ffd56766bdf16995b1d
+  commit: 6d20d90728533a2bccbd205a4af7950dc7a5ac15
   command: none in this repository
   runtime: none, no build or test ran for this release
-  report: jackson-databind-2.12.7.2.1-backpatch-00013-tests.zip
-  report_sha256: 1189c683fc8c9dd81f771e63b74ff02cb3de27e78c01f6e4351997c6774b37ff
+  report: jackson-databind-2.12.7.2.1-backpatch-00014-tests.zip
+  report_sha256: c2352c132473ef75d91729e90294856363626bbf9391d6359ae9f42ac0eadb33
   result: pass
-  note: this release changes only the versions this repository pins, nothing ran here; its test provenance is CVE-2026-83557 carried by moderne-backpatch-alliance/backpatch-jackson-databind at v2.12.7.2.1-backpatch-00013, whose .backpatch/patch-evidence.yaml records the tests that ran
+  note: this release changes only the versions this repository pins, nothing ran here; its test provenance is CVE-2026-91776 carried by moderne-backpatch-alliance/backpatch-jackson-databind at v2.12.7.2.1-backpatch-00014, whose .backpatch/patch-evidence.yaml records the tests that ran
