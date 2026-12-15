@@ -1,0 +1,21 @@
+schema: osera-patch-evidence/0.1.0
+producer: moderne
+release: 2.10.5.1-backpatch-00001
+baseline: v2.10.5+backpatch.baseline
+fixes:
+  - cve: CVE-2020-28491
+    upstream_fix_url: https://github.com/FasterXML/jackson-dataformats-binary/commit/de072d314af8f5f269c8abec6930652af67bc8e6
+    advisory_url: https://nvd.nist.gov/vuln/detail/CVE-2020-28491
+    patch_commit_url: https://github.com/moderne-backpatch-alliance/backpatch-jackson-dataformats-binary/commit/6518bdc
+    basis: backport
+    artifacts:
+      - com.fasterxml.jackson.dataformat:jackson-dataformat-cbor
+    note: New in this release; ported onto 2.10.5; fixed at 2.10.5.1-backpatch-00001 (backpatch-jackson-dataformats-binary@6518bdc).
+tests:
+  commit: 23f743d57eb75457fbdbb1616809c55acf427acc
+  command: none in this repository
+  runtime: none, no build or test ran for this release
+  report: jackson-dataformat-cbor-2.10.5.1-backpatch-00001-tests.zip
+  report_sha256: e582167aaa70402c250bf34f93fcae7281f80fdfe369a55dd31f5a9666c9cfde
+  result: pass
+  note: this release changes only the versions this repository pins, nothing ran here; its test provenance is CVE-2020-28491 carried by moderne-backpatch-alliance/backpatch-jackson-dataformats-binary at v2.10.5.1-backpatch-00001, whose .backpatch/patch-evidence.yaml records the tests that ran
