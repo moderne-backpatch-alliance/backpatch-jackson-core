@@ -912,7 +912,7 @@ public class JsonFactory
     @Override
     public JsonParser createParser(File f) throws IOException, JsonParseException {
         // true, since we create InputStream from File
-        IOContext ctxt = _createContext(f, true);
+        IOContext ctxt = _createContext(_createContentReference(f), true);
         InputStream in = new FileInputStream(f);
         return _createParser(_decorate(in, ctxt), ctxt);
     }
@@ -920,14 +920,12 @@ public class JsonFactory
     /**
      * Method for constructing JSON parser instance to parse
      * contents of resource reference by given URL.
-     *
      *<p>
      * Encoding is auto-detected from contents according to JSON
      * specification recommended mechanism. Json specification
      * supports only UTF-8, UTF-16 and UTF-32 as valid encodings,
      * so auto-detection implemented only for this charsets.
      * For other charsets use {@link #createParser(java.io.Reader)}.
-     *
      *<p>
      * Underlying input stream (needed for reading contents)
      * will be <b>owned</b> (and managed, i.e. closed as need be) by
@@ -940,7 +938,7 @@ public class JsonFactory
     @Override
     public JsonParser createParser(URL url) throws IOException, JsonParseException {
         // true, since we create InputStream from URL
-        IOContext ctxt = _createContext(url, true);
+        IOContext ctxt = _createContext(_createContentReference(url), true);
         InputStream in = _optimizedStreamFromURL(url);
         return _createParser(_decorate(in, ctxt), ctxt);
     }
@@ -968,7 +966,7 @@ public class JsonFactory
      */
     @Override
     public JsonParser createParser(InputStream in) throws IOException, JsonParseException {
-        IOContext ctxt = _createContext(in, false);
+        IOContext ctxt = _createContext(_createContentReference(in), false);
         return _createParser(_decorate(in, ctxt), ctxt);
     }
     
@@ -989,7 +987,7 @@ public class JsonFactory
     @Override
     public JsonParser createParser(Reader r) throws IOException, JsonParseException {
         // false -> we do NOT own Reader (did not create it)
-        IOContext ctxt = _createContext(r, false);
+        IOContext ctxt = _createContext(_createContentReference(r), false);
         return _createParser(_decorate(r, ctxt), ctxt);
     }
 
@@ -1001,7 +999,7 @@ public class JsonFactory
      */
     @Override
     public JsonParser createParser(byte[] data) throws IOException, JsonParseException {
-        IOContext ctxt = _createContext(data, true);
+        IOContext ctxt = _createContext(_createContentReference(data), true);
         if (_inputDecorator != null) {
             InputStream in = _inputDecorator.decorate(ctxt, data, 0, data.length);
             if (in != null) {
@@ -1023,7 +1021,7 @@ public class JsonFactory
      */
     @Override
     public JsonParser createParser(byte[] data, int offset, int len) throws IOException, JsonParseException {
-        IOContext ctxt = _createContext(data, true);
+        IOContext ctxt = _createContext(_createContentReference(data, offset, len), true);
         // [JACKSON-512]: allow wrapping with InputDecorator
         if (_inputDecorator != null) {
             InputStream in = _inputDecorator.decorate(ctxt, data, offset, len);
@@ -1049,7 +1047,7 @@ public class JsonFactory
             // is too long for us to copy it over
             return createParser(new StringReader(content));
         }
-        IOContext ctxt = _createContext(content, true);
+        IOContext ctxt = _createContext(_createContentReference(content), true);
         char[] buf = ctxt.allocTokenBuffer(strLen);
         content.getChars(0, strLen, buf, 0);
         return _createParser(buf, 0, strLen, ctxt, true);
@@ -1076,7 +1074,8 @@ public class JsonFactory
         if (_inputDecorator != null) { // easier to just wrap in a Reader than extend InputDecorator
             return createParser(new CharArrayReader(content, offset, len));
         }
-        return _createParser(content, offset, len, _createContext(content, true),
+        return _createParser(content, offset, len,
+                _createContext(_createContentReference(content, offset, len), true),
                 // important: buffer is NOT recyclable, as it's from caller
                 false);
     }
@@ -1092,7 +1091,7 @@ public class JsonFactory
      */
     @Override
     public JsonParser createParser(DataInput in) throws IOException {
-        IOContext ctxt = _createContext(in, false);
+        IOContext ctxt = _createContext(_createContentReference(in), false);
         return _createParser(_decorate(in, ctxt), ctxt);
     }
 
@@ -1162,7 +1161,7 @@ public class JsonFactory
         throws IOException
     {
         // false -> we won't manage the stream unless explicitly directed to
-        IOContext ctxt = _createContext(out, false);
+        IOContext ctxt = _createContext(_createContentReference(out), false);
         ctxt.setEncoding(enc);
         if (enc == JsonEncoding.UTF8) {
             return _createUTF8Generator(_decorate(out, ctxt), ctxt);
@@ -1201,7 +1200,7 @@ public class JsonFactory
      */
     @Override
     public JsonGenerator createGenerator(Writer w) throws IOException {
-        IOContext ctxt = _createContext(w, false);
+        IOContext ctxt = _createContext(_createContentReference(w), false);
         return _createGenerator(_decorate(w, ctxt), ctxt);
     }
     
@@ -1226,7 +1225,7 @@ public class JsonFactory
     {
         OutputStream out = new FileOutputStream(f);
         // true -> yes, we have to manage the stream since we created it
-        IOContext ctxt = _createContext(out, true);
+        IOContext ctxt = _createContext(_createContentReference(out), true);
         ctxt.setEncoding(enc);
         if (enc == JsonEncoding.UTF8) {
             return _createUTF8Generator(_decorate(out, ctxt), ctxt);
@@ -1706,10 +1705,9 @@ public class JsonFactory
      */
     public BufferRecycler _getBufferRecycler()
     {
-        /* 23-Apr-2015, tatu: Let's allow disabling of buffer recycling
-         *   scheme, for cases where it is considered harmful (possibly
-         *   on Android, for example)
-         */
+        // 23-Apr-2015, tatu: Let's allow disabling of buffer recycling
+        //   scheme, for cases where it is considered harmful (possibly
+        //   on Android, for example)
         if (Feature.USE_THREAD_LOCAL_FOR_BUFFER_RECYCLING.enabledIn(_factoryFeatures)) {
             return BufferRecyclers.getBufferRecycler();
         }
@@ -1719,9 +1717,35 @@ public class JsonFactory
     /**
      * Overridable factory method that actually instantiates desired
      * context object.
+     *
+     * @param contentRef Source/target reference to use for diagnostics, exception messages
+     * @param resourceManaged Whether input/output buffer is managed by this factory or not
+     *
+     * @return I/O context created
      */
-    protected IOContext _createContext(Object srcRef, boolean resourceManaged) {
-        return new IOContext(_getBufferRecycler(), srcRef, resourceManaged);
+    protected IOContext _createContext(ContentReference contentRef, boolean resourceManaged) {
+        // 21-Mar-2021, tatu: Bit of defensive coding for backwards compatibility
+        if (contentRef == null) {
+            contentRef = ContentReference.unknown();
+        }
+        return new IOContext(_getBufferRecycler(), contentRef, resourceManaged);
+    }
+
+    /**
+     * Deprecated variant of {@link #_createContext(Object, boolean)}
+     *
+     * @param rawContentRef "Raw" source/target reference
+     * @param resourceManaged Whether input/output buffer is managed by this factory or not
+     *
+     * @return I/O context created
+     *
+     * @deprecated Since 2.13
+     */
+    @Deprecated // @since 2.13
+    protected IOContext _createContext(Object rawContentRef, boolean resourceManaged) {
+        return new IOContext(_getBufferRecycler(),
+                _createContentReference(rawContentRef),
+                resourceManaged);
     }
 
     /**
@@ -1733,7 +1757,51 @@ public class JsonFactory
     protected IOContext _createNonBlockingContext(Object srcRef) {
         // [jackson-core#479]: allow recycling for non-blocking parser again
         // now that access is thread-safe
-        return new IOContext(_getBufferRecycler(), srcRef, false);
+        return new IOContext(_getBufferRecycler(),
+                _createContentReference(srcRef),
+                false);
+    }
+
+    /**
+     * Overridable factory method for constructing {@link ContentReference}
+     * to pass to parser or generator being created; used in cases where no offset
+     * or length is applicable (either irrelevant, or full contents assumed).
+     *
+     * @param contentAccessor Access to underlying content; depends on source/target,
+     *    as well as content representation
+     *
+     * @return Reference instance to use
+     *
+     * @since 2.13
+     */
+    protected ContentReference _createContentReference(Object contentAccessor) {
+        // 21-Mar-2021, tatu: For now assume "canHandleBinaryNatively()" is reliable
+        //    indicator of textual vs binary format:
+        return ContentReference.construct(!canHandleBinaryNatively(), contentAccessor);
+    }
+
+    /**
+     * Overridable factory method for constructing {@link ContentReference}
+     * to pass to parser or generator being created; used in cases where content
+     * is available in a static buffer with relevant offset and length (mostly
+     * when reading from {@code byte[]}, {@code char[]} or {@code String}).
+     *
+     * @param contentAccessor Access to underlying content; depends on source/target,
+     *    as well as content representation
+     * @param offset Offset of content
+     * @param length Length of content
+     *
+     * @return Reference instance to use
+     *
+     * @since 2.13
+     */
+    protected ContentReference _createContentReference(Object contentAccessor,
+            int offset, int length)
+    {
+        // 21-Mar-2021, tatu: For now assume "canHandleBinaryNatively()" is reliable
+        //    indicator of textual vs binary format:
+        return ContentReference.construct(!canHandleBinaryNatively(),
+                contentAccessor, offset, length);
     }
 
     /*
