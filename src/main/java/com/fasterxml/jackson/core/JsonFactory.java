@@ -60,7 +60,7 @@ public class JsonFactory
     public enum Feature {
         
         // // // Symbol handling (interning etc)
-        
+
         /**
          * Feature that determines whether JSON object field names are
          * to be canonicalized using {@link String#intern} or not:
