@@ -1,6 +1,6 @@
 schema: osera-patch-evidence/0.1.0
 producer: moderne
-release: 2.10.5.1-backpatch-00002
+release: 2.10.5.1-backpatch-00003
 baseline: v2.10.5+backpatch.baseline
 fixes:
   - cve: CVE-2020-28491
@@ -18,12 +18,20 @@ fixes:
     basis: adapted
     artifacts:
       - com.fasterxml.jackson.core:jackson-databind
-    note: New in this release; ported onto 2.10.5; fixed at 2.10.5.1.1-backpatch-00002 (backpatch-jackson-databind@144e6d0).
+    note: Carried from 2.10.5.1-backpatch-00002; ported onto 2.10.5; fixed at 2.10.5.1.1-backpatch-00002 (backpatch-jackson-databind@144e6d0).
+  - cve: CVE-2021-46877
+    upstream_fix_url: https://github.com/FasterXML/jackson-databind/commit/3ccde7d938fea547e598fdefe9a82cff37fed5cb
+    advisory_url: https://nvd.nist.gov/vuln/detail/CVE-2021-46877
+    patch_commit_url: https://github.com/moderne-backpatch-alliance/backpatch-jackson-databind/compare/a2d6697~1...16b93cd
+    basis: backport
+    artifacts:
+      - com.fasterxml.jackson.core:jackson-databind
+    note: New in this release; ported onto 2.10.5; fixed at 2.10.5.1.1-backpatch-00003 (backpatch-jackson-databind@a2d6697..16b93cd).
 tests:
-  commit: ef7eb08376a909c466cc4d935407bf4d0cb2c260
+  commit: a3ee2a9966a5f5d5104395e3eb8d73a2a0683f68
   command: none in this repository
   runtime: none, no build or test ran for this release
-  report: jackson-databind-2.10.5.1.1-backpatch-00002-tests.zip
-  report_sha256: bc3de1c19f374b78ba09c5ec0cdb1c25f6b9a58650ea3a98800fe8464844ad2e
+  report: jackson-databind-2.10.5.1.1-backpatch-00003-tests.zip
+  report_sha256: ab1398623987b8d80c219f217ed1da3fa80a2a20e3e6dbe6b36e0a3d35559c18
   result: pass
-  note: this release changes only the versions this repository pins, nothing ran here; its test provenance is CVE-2020-36518 carried by moderne-backpatch-alliance/backpatch-jackson-databind at v2.10.5.1.1-backpatch-00002, whose .backpatch/patch-evidence.yaml records the tests that ran
+  note: this release changes only the versions this repository pins, nothing ran here; its test provenance is CVE-2021-46877 carried by moderne-backpatch-alliance/backpatch-jackson-databind at v2.10.5.1.1-backpatch-00003, whose .backpatch/patch-evidence.yaml records the tests that ran
