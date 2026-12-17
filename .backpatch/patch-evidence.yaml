@@ -1,6 +1,6 @@
 schema: osera-patch-evidence/0.1.0
 producer: moderne
-release: 2.17.3.1-backpatch-00010
+release: 2.17.3.1-backpatch-00011
 baseline: v2.17.3+backpatch.baseline
 fixes:
   - cve: CVE-2026-18401
@@ -82,12 +82,20 @@ fixes:
     basis: backport
     artifacts:
       - com.fasterxml.jackson.core:jackson-databind
-    note: New in this release; ported onto 2.17.3; fixed at 2.17.3.1-backpatch-00010 (backpatch-jackson-databind@5fee913).
+    note: Carried from 2.17.3.1-backpatch-00010; ported onto 2.17.3; fixed at 2.17.3.1-backpatch-00010 (backpatch-jackson-databind@5fee913).
+  - cve: CVE-2026-77310
+    upstream_fix_url: https://github.com/FasterXML/jackson-databind/commit/2fc7bd9057dd051d7dea0e5fcad89822d0fa5ebd
+    advisory_url: https://nvd.nist.gov/vuln/detail/CVE-2026-77310
+    patch_commit_url: https://github.com/moderne-backpatch-alliance/backpatch-jackson-databind/commit/0adb3b8
+    basis: backport
+    artifacts:
+      - com.fasterxml.jackson.core:jackson-databind
+    note: New in this release; ported onto 2.17.3; fixed at 2.17.3.1-backpatch-00011 (backpatch-jackson-databind@0adb3b8).
 tests:
-  commit: bf2955e3af2db2a6d083bb3af2675852bf89ea01
+  commit: 4f83cddde8a0f6b05b1c78ebe892fd1c70776ada
   command: none in this repository
   runtime: none, no build or test ran for this release
-  report: jackson-databind-2.17.3.1-backpatch-00010-tests.zip
-  report_sha256: f38b8bf97e0d460bd09c3e75464fad0a76cf5264c22a5ce93423ed9078a84fa3
+  report: jackson-databind-2.17.3.1-backpatch-00011-tests.zip
+  report_sha256: 7dd8913fe46313d2d649a8a5a64fac7af900faf54efcffceb7561dda52462261
   result: pass
-  note: this release changes only the versions this repository pins, nothing ran here; its test provenance is CVE-2026-68497 carried by moderne-backpatch-alliance/backpatch-jackson-databind at v2.17.3.1-backpatch-00010, whose .backpatch/patch-evidence.yaml records the tests that ran
+  note: this release changes only the versions this repository pins, nothing ran here; its test provenance is CVE-2026-77310 carried by moderne-backpatch-alliance/backpatch-jackson-databind at v2.17.3.1-backpatch-00011, whose .backpatch/patch-evidence.yaml records the tests that ran
