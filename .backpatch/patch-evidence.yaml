@@ -1,6 +1,6 @@
 schema: osera-patch-evidence/0.1.0
 producer: moderne
-release: 2.11.4.1-backpatch-00014
+release: 2.11.4.1-backpatch-00015
 baseline: v2.11.4+backpatch.baseline
 fixes:
   - cve: CVE-2020-36518
@@ -114,12 +114,20 @@ fixes:
     basis: adapted
     artifacts:
       - com.fasterxml.jackson.core:jackson-core
-    note: New in this release; ported onto 2.11.4; fixed at 2.11.4.1-backpatch-00014 (backpatch-jackson-core@49426d6).
+    note: Carried from 2.11.4.1-backpatch-00014; ported onto 2.11.4; fixed at 2.11.4.1-backpatch-00014 (backpatch-jackson-core@49426d6).
+  - cve: CVE-2026-77310
+    upstream_fix_url: https://github.com/FasterXML/jackson-databind/commit/2fc7bd9057dd051d7dea0e5fcad89822d0fa5ebd
+    advisory_url: https://nvd.nist.gov/vuln/detail/CVE-2026-77310
+    patch_commit_url: https://github.com/moderne-backpatch-alliance/backpatch-jackson-databind/commit/9e21780
+    basis: backport
+    artifacts:
+      - com.fasterxml.jackson.core:jackson-databind
+    note: New in this release; ported onto 2.11.4; fixed at 2.11.4.1-backpatch-00015 (backpatch-jackson-databind@9e21780).
 tests:
-  commit: 49426d65e9bf5724728a3de0136bd6cded3caebf
-  command: mvn -B -T1  -Dmaven.test.failure.ignore=true clean test
-  runtime: openjdk version 1.8.0_382, Apache Maven 3.9.16
-  report: jackson-core-2.11.4.1-backpatch-00014-tests.zip
-  report_sha256: aa012c8af590498fef92f96945ea0bad6a2a01f52f8925283fb6faba1dbcdd03
+  commit: e50d2f085bd1fc5b32390bbf7def111ee9839bb5
+  command: none in this repository
+  runtime: none, no build or test ran for this release
+  report: jackson-databind-2.11.4.1-backpatch-00015-tests.zip
+  report_sha256: 38ab3411a4d509a99818d752d3c86badb7f02ba52d8428a583bd4f4d0daa378b
   result: pass
-  note: 902 tests at the patch commit, 0 of them skipped by the suite, 0 failed, 0 errors.
+  note: this release changes only the versions this repository pins, nothing ran here; its test provenance is CVE-2026-77310 carried by moderne-backpatch-alliance/backpatch-jackson-databind at v2.11.4.1-backpatch-00015, whose .backpatch/patch-evidence.yaml records the tests that ran
