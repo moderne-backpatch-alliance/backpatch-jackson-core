@@ -1,6 +1,6 @@
 schema: osera-patch-evidence/0.1.0
 producer: moderne
-release: 2.10.5.1-backpatch-00014
+release: 2.10.5.1-backpatch-00015
 baseline: v2.10.5+backpatch.baseline
 fixes:
   - cve: CVE-2020-28491
@@ -114,12 +114,20 @@ fixes:
     basis: backport
     artifacts:
       - com.fasterxml.jackson.core:jackson-databind
-    note: New in this release; ported onto 2.10.5; fixed at 2.10.5.1.1-backpatch-00014 (backpatch-jackson-databind@66aeb15).
+    note: Carried from 2.10.5.1-backpatch-00014; ported onto 2.10.5; fixed at 2.10.5.1.1-backpatch-00014 (backpatch-jackson-databind@66aeb15).
+  - cve: CVE-2026-68494
+    upstream_fix_url: https://github.com/FasterXML/jackson-core/commit/4cdd529749da396cc7edf6d4a2aad41d47902641
+    advisory_url: https://nvd.nist.gov/vuln/detail/CVE-2026-68494
+    patch_commit_url: https://github.com/moderne-backpatch-alliance/backpatch-jackson-core/commit/9b5422d
+    basis: adapted
+    artifacts:
+      - com.fasterxml.jackson.core:jackson-core
+    note: New in this release; ported onto 2.10.5; fixed at 2.10.5.1-backpatch-00015 (backpatch-jackson-core@9b5422d).
 tests:
-  commit: 365da5bd3c4d9790674a91f39c00a8f7c319f665
-  command: none in this repository
-  runtime: none, no build or test ran for this release
-  report: jackson-databind-2.10.5.1.1-backpatch-00014-tests.zip
-  report_sha256: c488fa7c40a5a915ee6bfcc44d9133d4cf8613275e98c658236cfeadb3810bac
+  commit: 9b5422d82a14d51f123140fcbfda9ec973028f5b
+  command: mvn -B -T1  -Dmaven.test.failure.ignore=true clean test
+  runtime: openjdk version 1.8.0_382, Apache Maven 3.9.16
+  report: jackson-core-2.10.5.1-backpatch-00015-tests.zip
+  report_sha256: 576ecb570a04beb40e4c950e45eb5290fb2ce363b5fa8f7d1d778cb7e73f9b77
   result: pass
-  note: this release changes only the versions this repository pins, nothing ran here; its test provenance is CVE-2026-59889 carried by moderne-backpatch-alliance/backpatch-jackson-databind at v2.10.5.1.1-backpatch-00014, whose .backpatch/patch-evidence.yaml records the tests that ran
+  note: 879 tests at the patch commit, 0 of them skipped by the suite, 0 failed, 0 errors.
