@@ -1,6 +1,6 @@
 schema: osera-patch-evidence/0.1.0
 producer: moderne
-release: 2.10.5.1-backpatch-00003
+release: 2.10.5.1-backpatch-00004
 baseline: v2.10.5+backpatch.baseline
 fixes:
   - cve: CVE-2020-28491
@@ -26,12 +26,20 @@ fixes:
     basis: backport
     artifacts:
       - com.fasterxml.jackson.core:jackson-databind
-    note: New in this release; ported onto 2.10.5; fixed at 2.10.5.1.1-backpatch-00003 (backpatch-jackson-databind@a2d6697..16b93cd).
+    note: Carried from 2.10.5.1-backpatch-00003; ported onto 2.10.5; fixed at 2.10.5.1.1-backpatch-00003 (backpatch-jackson-databind@a2d6697..16b93cd).
+  - cve: CVE-2022-42003
+    upstream_fix_url: https://github.com/FasterXML/jackson-databind/commit/d78d00ee7b5245b93103fef3187f70543d67ca33
+    advisory_url: https://nvd.nist.gov/vuln/detail/CVE-2022-42003
+    patch_commit_url: https://github.com/moderne-backpatch-alliance/backpatch-jackson-databind/compare/3176b85~1...6ad9480
+    basis: adapted
+    artifacts:
+      - com.fasterxml.jackson.core:jackson-databind
+    note: New in this release; ported onto 2.10.5; fixed at 2.10.5.1.1-backpatch-00004 (backpatch-jackson-databind@3176b85..6ad9480).
 tests:
-  commit: a3ee2a9966a5f5d5104395e3eb8d73a2a0683f68
+  commit: db0ef3717d269a962df8aab1097cb81964053513
   command: none in this repository
   runtime: none, no build or test ran for this release
-  report: jackson-databind-2.10.5.1.1-backpatch-00003-tests.zip
-  report_sha256: ab1398623987b8d80c219f217ed1da3fa80a2a20e3e6dbe6b36e0a3d35559c18
+  report: jackson-databind-2.10.5.1.1-backpatch-00004-tests.zip
+  report_sha256: 0d57bc9de9994cef3c7c9f01b198f0fddd84a8c4ab2804850800bc2baef13d6f
   result: pass
-  note: this release changes only the versions this repository pins, nothing ran here; its test provenance is CVE-2021-46877 carried by moderne-backpatch-alliance/backpatch-jackson-databind at v2.10.5.1.1-backpatch-00003, whose .backpatch/patch-evidence.yaml records the tests that ran
+  note: this release changes only the versions this repository pins, nothing ran here; its test provenance is CVE-2022-42003 carried by moderne-backpatch-alliance/backpatch-jackson-databind at v2.10.5.1.1-backpatch-00004, whose .backpatch/patch-evidence.yaml records the tests that ran
