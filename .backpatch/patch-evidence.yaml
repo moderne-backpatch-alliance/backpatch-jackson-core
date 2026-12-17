@@ -1,6 +1,6 @@
 schema: osera-patch-evidence/0.1.0
 producer: moderne
-release: 2.10.5.1-backpatch-00004
+release: 2.10.5.1-backpatch-00005
 baseline: v2.10.5+backpatch.baseline
 fixes:
   - cve: CVE-2020-28491
@@ -34,12 +34,20 @@ fixes:
     basis: adapted
     artifacts:
       - com.fasterxml.jackson.core:jackson-databind
-    note: New in this release; ported onto 2.10.5; fixed at 2.10.5.1.1-backpatch-00004 (backpatch-jackson-databind@3176b85..6ad9480).
+    note: Carried from 2.10.5.1-backpatch-00004; ported onto 2.10.5; fixed at 2.10.5.1.1-backpatch-00004 (backpatch-jackson-databind@3176b85..6ad9480).
+  - cve: CVE-2022-42004
+    upstream_fix_url: https://github.com/FasterXML/jackson-databind/commit/063183589218fec19a9293ed2f17ec53ea80ba88
+    advisory_url: https://nvd.nist.gov/vuln/detail/CVE-2022-42004
+    patch_commit_url: https://github.com/moderne-backpatch-alliance/backpatch-jackson-databind/commit/2cd41bf
+    basis: adapted
+    artifacts:
+      - com.fasterxml.jackson.core:jackson-databind
+    note: New in this release; ported onto 2.10.5; fixed at 2.10.5.1.1-backpatch-00005 (backpatch-jackson-databind@2cd41bf).
 tests:
-  commit: db0ef3717d269a962df8aab1097cb81964053513
+  commit: be66ab6d70bc3adf8d592c3bf670cb48afb35bfd
   command: none in this repository
   runtime: none, no build or test ran for this release
-  report: jackson-databind-2.10.5.1.1-backpatch-00004-tests.zip
-  report_sha256: 0d57bc9de9994cef3c7c9f01b198f0fddd84a8c4ab2804850800bc2baef13d6f
+  report: jackson-databind-2.10.5.1.1-backpatch-00005-tests.zip
+  report_sha256: edb7a9b20f83f444992031575859ce4aa4cb8db45b6262d41c1ca7d93fa4d958
   result: pass
-  note: this release changes only the versions this repository pins, nothing ran here; its test provenance is CVE-2022-42003 carried by moderne-backpatch-alliance/backpatch-jackson-databind at v2.10.5.1.1-backpatch-00004, whose .backpatch/patch-evidence.yaml records the tests that ran
+  note: this release changes only the versions this repository pins, nothing ran here; its test provenance is CVE-2022-42004 carried by moderne-backpatch-alliance/backpatch-jackson-databind at v2.10.5.1.1-backpatch-00005, whose .backpatch/patch-evidence.yaml records the tests that ran
