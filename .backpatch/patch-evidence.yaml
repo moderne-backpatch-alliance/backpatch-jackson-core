@@ -1,6 +1,6 @@
 schema: osera-patch-evidence/0.1.0
 producer: moderne
-release: 2.11.4.1-backpatch-00016
+release: 2.11.4.1-backpatch-00017
 baseline: v2.11.4+backpatch.baseline
 fixes:
   - cve: CVE-2020-36518
@@ -130,12 +130,20 @@ fixes:
     basis: backport
     artifacts:
       - com.fasterxml.jackson.core:jackson-databind
-    note: New in this release; ported onto 2.11.4; fixed at 2.11.4.1-backpatch-00016 (backpatch-jackson-databind@db99e21).
+    note: Carried from 2.11.4.1-backpatch-00016; ported onto 2.11.4; fixed at 2.11.4.1-backpatch-00016 (backpatch-jackson-databind@db99e21).
+  - cve: CVE-2026-89425
+    upstream_fix_url: https://github.com/FasterXML/jackson-core/commit/211cf2c5d91abbec38067f37efc1363cd4e88ee3
+    advisory_url: https://nvd.nist.gov/vuln/detail/CVE-2026-89425
+    patch_commit_url: https://github.com/moderne-backpatch-alliance/backpatch-jackson-core/commit/52f715f
+    basis: adapted
+    artifacts:
+      - com.fasterxml.jackson.core:jackson-core
+    note: New in this release; ported onto 2.11.4; fixed at 2.11.4.1-backpatch-00017 (backpatch-jackson-core@52f715f).
 tests:
-  commit: 9a6c6828cc92d914729f6b186c9b3fd2017c5184
-  command: none in this repository
-  runtime: none, no build or test ran for this release
-  report: jackson-databind-2.11.4.1-backpatch-00016-tests.zip
-  report_sha256: cd65d7a20acfb31dac414e8c8bfc3543c953754d8fc9c92c3f5bd4491e710fdd
+  commit: 52f715fbc90f7d2c23753bcf9deb95fdd8478169
+  command: mvn -B -T1  -Dmaven.test.failure.ignore=true clean test
+  runtime: openjdk version 1.8.0_382, Apache Maven 3.9.16
+  report: jackson-core-2.11.4.1-backpatch-00017-tests.zip
+  report_sha256: 980883c12a7f18e15ffdc924703d31787184c3d496ca702a57079e7226e9e798
   result: pass
-  note: this release changes only the versions this repository pins, nothing ran here; its test provenance is CVE-2026-83557 carried by moderne-backpatch-alliance/backpatch-jackson-databind at v2.11.4.1-backpatch-00016, whose .backpatch/patch-evidence.yaml records the tests that ran
+  note: 903 tests at the patch commit, 0 of them skipped by the suite, 0 failed, 0 errors.
