@@ -1,6 +1,6 @@
 schema: osera-patch-evidence/0.1.0
 producer: moderne
-release: 2.11.4.1-backpatch-00011
+release: 2.11.4.1-backpatch-00012
 baseline: v2.11.4+backpatch.baseline
 fixes:
   - cve: CVE-2020-36518
@@ -90,12 +90,20 @@ fixes:
     basis: adapted
     artifacts:
       - com.fasterxml.jackson.core:jackson-databind
-    note: New in this release; ported onto 2.11.4; fixed at 2.11.4.1-backpatch-00011 (backpatch-jackson-databind@8ea873d..e46bf61).
+    note: Carried from 2.11.4.1-backpatch-00011; ported onto 2.11.4; fixed at 2.11.4.1-backpatch-00011 (backpatch-jackson-databind@8ea873d..e46bf61).
+  - cve: CVE-2026-54515
+    upstream_fix_url: https://github.com/FasterXML/jackson-databind/commit/bc1613c765704703ec7385e314fa8b19448e1ddd
+    advisory_url: https://nvd.nist.gov/vuln/detail/CVE-2026-54515
+    patch_commit_url: https://github.com/moderne-backpatch-alliance/backpatch-jackson-databind/commit/606a562
+    basis: backport
+    artifacts:
+      - com.fasterxml.jackson.core:jackson-databind
+    note: New in this release; ported onto 2.11.4; fixed at 2.11.4.1-backpatch-00012 (backpatch-jackson-databind@606a562).
 tests:
-  commit: 42f79d29a3dbf309f53279c91c5b2844fd623f1a
+  commit: f5588f49a4c8c608784e635e91c69346bce88761
   command: none in this repository
   runtime: none, no build or test ran for this release
-  report: jackson-databind-2.11.4.1-backpatch-00011-tests.zip
-  report_sha256: 7a496ae4db369f6e8f18ee1cbb88d0a67cc3a167895c4e63f5d6a2bb62bdfcf8
+  report: jackson-databind-2.11.4.1-backpatch-00012-tests.zip
+  report_sha256: 8c50c019fcad41159f28bfba66a8d532c33017c1a0eaff585d1ce357872fb17b
   result: pass
-  note: this release changes only the versions this repository pins, nothing ran here; its test provenance is CVE-2026-54514 carried by moderne-backpatch-alliance/backpatch-jackson-databind at v2.11.4.1-backpatch-00011, whose .backpatch/patch-evidence.yaml records the tests that ran
+  note: this release changes only the versions this repository pins, nothing ran here; its test provenance is CVE-2026-54515 carried by moderne-backpatch-alliance/backpatch-jackson-databind at v2.11.4.1-backpatch-00012, whose .backpatch/patch-evidence.yaml records the tests that ran
