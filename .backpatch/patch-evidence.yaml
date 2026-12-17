@@ -1,6 +1,6 @@
 schema: osera-patch-evidence/0.1.0
 producer: moderne
-release: 2.11.4.1-backpatch-00010
+release: 2.11.4.1-backpatch-00011
 baseline: v2.11.4+backpatch.baseline
 fixes:
   - cve: CVE-2020-36518
@@ -82,12 +82,20 @@ fixes:
     basis: backport
     artifacts:
       - com.fasterxml.jackson.core:jackson-databind
-    note: New in this release; ported onto 2.11.4; fixed at 2.11.4.1-backpatch-00010 (backpatch-jackson-databind@e5a4f5b).
+    note: Carried from 2.11.4.1-backpatch-00010; ported onto 2.11.4; fixed at 2.11.4.1-backpatch-00010 (backpatch-jackson-databind@e5a4f5b).
+  - cve: CVE-2026-54514
+    upstream_fix_url: https://github.com/FasterXML/jackson-databind/commit/1f5a1037b1e9e05920e755cb35f198bcd46667e4
+    advisory_url: https://nvd.nist.gov/vuln/detail/CVE-2026-54514
+    patch_commit_url: https://github.com/moderne-backpatch-alliance/backpatch-jackson-databind/compare/8ea873d~1...e46bf61
+    basis: adapted
+    artifacts:
+      - com.fasterxml.jackson.core:jackson-databind
+    note: New in this release; ported onto 2.11.4; fixed at 2.11.4.1-backpatch-00011 (backpatch-jackson-databind@8ea873d..e46bf61).
 tests:
-  commit: e91fda78a7a921858642ded7fdc4fba9e04710c3
+  commit: 42f79d29a3dbf309f53279c91c5b2844fd623f1a
   command: none in this repository
   runtime: none, no build or test ran for this release
-  report: jackson-databind-2.11.4.1-backpatch-00010-tests.zip
-  report_sha256: 74ffb6af9e8d2aef54a4915c2064805b3d3d59ee6419f5d11691081220421408
+  report: jackson-databind-2.11.4.1-backpatch-00011-tests.zip
+  report_sha256: 7a496ae4db369f6e8f18ee1cbb88d0a67cc3a167895c4e63f5d6a2bb62bdfcf8
   result: pass
-  note: this release changes only the versions this repository pins, nothing ran here; its test provenance is CVE-2026-54512 carried by moderne-backpatch-alliance/backpatch-jackson-databind at v2.11.4.1-backpatch-00010, whose .backpatch/patch-evidence.yaml records the tests that ran
+  note: this release changes only the versions this repository pins, nothing ran here; its test provenance is CVE-2026-54514 carried by moderne-backpatch-alliance/backpatch-jackson-databind at v2.11.4.1-backpatch-00011, whose .backpatch/patch-evidence.yaml records the tests that ran
