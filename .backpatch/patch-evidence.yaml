@@ -1,6 +1,6 @@
 schema: osera-patch-evidence/0.1.0
 producer: moderne
-release: 2.13.5.1-backpatch-00019
+release: 2.13.5.1-backpatch-00020
 baseline: v2.13.5+backpatch.baseline
 fixes:
   - cve: CVE-2025-52999
@@ -50,7 +50,7 @@ fixes:
     basis: backport
     artifacts:
       - com.fasterxml.jackson.core:jackson-databind
-    note: Carried from 2.13.5.1-backpatch-00006; ported onto 2.13.5; fixed at 2.13.5.1-backpatch-00006 (backpatch-jackson-databind@19b3144).
+    note: "Carried from 2.13.5.1-backpatch-00006; ported onto 2.13.5; fixed at 2.13.5.1-backpatch-00006 (backpatch-jackson-databind@19b3144). Affects you if you read an `InetSocketAddress` from JSON. jackson-databind no longer looks up the host when it deserializes an `InetSocketAddress` (CVE-2026-54514), so every value comes back unresolved, `\"127.0.0.1:8080\"` included. On an unresolved address, `getAddress()` returns null, connecting a `Socket` throws `UnknownHostException` and connecting a `SocketChannel` throws `UnresolvedAddressException`. Resolve the address yourself where you use it: `new InetSocketAddress(addr.getHostString(), addr.getPort())` does the lookup at that point."
   - cve: CVE-2026-54515
     upstream_fix_url: https://github.com/FasterXML/jackson-databind/commit/bc1613c765704703ec7385e314fa8b19448e1ddd
     advisory_url: https://nvd.nist.gov/vuln/detail/CVE-2026-54515
@@ -175,7 +175,7 @@ fixes:
     basis: adapted
     artifacts:
       - com.fasterxml.jackson.core:jackson-databind
-    note: "Carried from 2.13.5.1-backpatch-00018; ported onto 2.13.5; fixed at 2.13.5.1-backpatch-00018 (backpatch-jackson-databind@145b78e). jackson-databind now deserializes an `InetAddress` only from an IPv4 or IPv6 address literal and no longer looks up host names (CVE-2026-77310). If your app reads `InetAddress` values that hold a host name, `localhost` included, deserialization fails with `InvalidFormatException` (\"Not a valid IP address string literal\"), which also hits values Jackson wrote itself: an address that carries a name, such as `InetAddress.getLoopbackAddress()`, is written as `\"localhost\"`. Write IP literals instead, or hold the value as a `String` and call `InetAddress.getByName()` where you use it; `@JsonFormat(shape = JsonFormat.Shape.NUMBER)`, or the same format through `configOverride(InetAddress.class)`, makes Jackson write the numeric form. A `DeserializationProblemHandler` whose `handleWeirdStringValue` returns `InetAddress.getByName(value)` restores the lookup, which brings back the exposure the fix closes for untrusted input."
+    note: "Carried from 2.13.5.1-backpatch-00018; ported onto 2.13.5; fixed at 2.13.5.1-backpatch-00018 (backpatch-jackson-databind@145b78e). Affects you if you read an `InetAddress` with a host name from JSON, including JSON that Jackson wrote. jackson-databind now deserializes an `InetAddress` only from an IPv4 or IPv6 address literal and no longer looks up host names (CVE-2026-77310). For a host name, `localhost` included, deserialization fails with an `InvalidFormatException` (\"Not a valid IP address string literal\"). This also hits values Jackson wrote itself: an address that carries a name, such as `InetAddress.getLoopbackAddress()`, is written as `\"localhost\"`. To make Jackson write the numeric form, use `@JsonFormat(shape = JsonFormat.Shape.NUMBER)` on the property, or the same format through `configOverride(InetAddress.class)`. To keep accepting host names, hold the value as a `String` and call `InetAddress.getByName()` where you use it. A `DeserializationProblemHandler` whose `handleWeirdStringValue` does that lookup also works, but brings back the exposure the fix closes for untrusted input."
   - cve: CVE-2026-83557
     upstream_fix_url: https://github.com/FasterXML/jackson-databind/commit/eb3b7fc0f9c0d27f471550ac3316b17d1987388f
     advisory_url: https://nvd.nist.gov/vuln/detail/CVE-2026-83557
@@ -183,12 +183,20 @@ fixes:
     basis: adapted
     artifacts:
       - com.fasterxml.jackson.core:jackson-databind
-    note: New in this release; ported onto 2.13.5; fixed at 2.13.5.1-backpatch-00019 (backpatch-jackson-databind@14717e4). With `MapperFeature.BLOCK_UNSAFE_POLYMORPHIC_BASE_TYPES` enabled, jackson-databind now treats `java.lang.Comparable` as an unsafe polymorphic base type (CVE-2026-83557); the feature is off by default, so only apps that enable it are affected. If such an app has a property declared as `Comparable` with `@JsonTypeInfo(use = JsonTypeInfo.Id.CLASS)` or `MINIMAL_CLASS`, reading it fails with `InvalidDefinitionException` ("Configured `PolymorphicTypeValidator` ... denied resolution of all subtypes of base type `java.lang.Comparable`"). Declare the property with a narrower type, switch it to `JsonTypeInfo.Id.NAME` with `@JsonSubTypes`, or configure `polymorphicTypeValidator(...)` with a `BasicPolymorphicTypeValidator` that allows only your subtypes. Turning the feature off brings back the exposure the fix closes.
+    note: Carried from 2.13.5.1-backpatch-00019; ported onto 2.13.5; fixed at 2.13.5.1-backpatch-00019 (backpatch-jackson-databind@14717e4).
+  - cve: CVE-2026-110879
+    upstream_fix_url: https://github.com/FasterXML/jackson-databind/compare/9e7c79ca2731d5c95e3d505110427435c02d9868~1...fb385e584ea99629baf2649ba7d4741b9afa1415
+    advisory_url: https://nvd.nist.gov/vuln/detail/CVE-2026-110879
+    patch_commit_url: https://github.com/moderne-backpatch-alliance/backpatch-jackson-databind/compare/59d2948~1...5296ec2
+    basis: adapted
+    artifacts:
+      - com.fasterxml.jackson.core:jackson-databind
+    note: New in this release; ported onto 2.13.5; fixed at 2.13.5.1-backpatch-00020 (backpatch-jackson-databind@59d2948..5296ec2).
 tests:
-  commit: 2a16850ae9de14f83605a0d74d01582b9579ae2e
+  commit: d52bec7cfc7ada5aa60f3f0636bb1ad8a9c5eeca
   command: none in this repository
   runtime: none, no build or test ran for this release
-  report: jackson-databind-2.13.5.1-backpatch-00019-tests.zip
-  report_sha256: 814fb5a300edc3cd590422a113556d224952c1b07565067a19295553347e2ed2
+  report: jackson-databind-2.13.5.1-backpatch-00020-tests.zip
+  report_sha256: 4d48e8c83f65f6cc7b1a9dc2e91d104af04341055ab275c42362083ec150d4a9
   result: pass
-  note: this release changes only the versions this repository pins, nothing ran here; its test provenance is CVE-2026-83557 carried by moderne-backpatch-alliance/backpatch-jackson-databind at v2.13.5.1-backpatch-00019, whose .backpatch/patch-evidence.yaml records the tests that ran
+  note: this release changes only the versions this repository pins, nothing ran here; its test provenance is CVE-2026-110879 carried by moderne-backpatch-alliance/backpatch-jackson-databind at v2.13.5.1-backpatch-00020, whose .backpatch/patch-evidence.yaml records the tests that ran
