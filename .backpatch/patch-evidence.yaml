@@ -1,6 +1,6 @@
 schema: osera-patch-evidence/0.1.0
 producer: moderne
-release: 2.14.3.1-backpatch-00014
+release: 2.14.3.1-backpatch-00015
 baseline: v2.14.3+backpatch.baseline
 fixes:
   - cve: CVE-2025-52999
@@ -34,7 +34,7 @@ fixes:
     basis: adapted
     artifacts:
       - com.fasterxml.jackson.core:jackson-databind
-    note: Carried from 2.14.3.1-backpatch-00004; ported onto 2.14.3; fixed at 2.14.3.1-backpatch-00004 (backpatch-jackson-databind@9f79ec4..42bbcac).
+    note: "Carried from 2.14.3.1-backpatch-00004; ported onto 2.14.3; fixed at 2.14.3.1-backpatch-00004 (backpatch-jackson-databind@9f79ec4..42bbcac). Affects you if you read an `InetSocketAddress` from JSON. jackson-databind no longer looks up the host when it deserializes an `InetSocketAddress` (CVE-2026-54514), so every value comes back unresolved, `\"127.0.0.1:8080\"` included. On an unresolved address, `getAddress()` returns null, connecting a `Socket` throws `UnknownHostException` and connecting a `SocketChannel` throws `UnresolvedAddressException`. Resolve the address yourself where you use it: `new InetSocketAddress(addr.getHostString(), addr.getPort())` does the lookup at that point."
   - cve: CVE-2026-54515
     upstream_fix_url: https://github.com/FasterXML/jackson-databind/commit/bc1613c765704703ec7385e314fa8b19448e1ddd
     advisory_url: https://nvd.nist.gov/vuln/detail/CVE-2026-54515
@@ -82,7 +82,7 @@ fixes:
     basis: adapted
     artifacts:
       - com.fasterxml.jackson.core:jackson-databind
-    note: Carried from 2.14.3.1-backpatch-00010; ported onto 2.14.3; fixed at 2.14.3.1-backpatch-00010 (backpatch-jackson-databind@d86cd40).
+    note: "Carried from 2.14.3.1-backpatch-00010; ported onto 2.14.3; fixed at 2.14.3.1-backpatch-00010 (backpatch-jackson-databind@d86cd40). Affects you if you read an `InetAddress` with a host name from JSON, including JSON that Jackson wrote. jackson-databind now deserializes an `InetAddress` only from an IPv4 or IPv6 address literal and no longer looks up host names (CVE-2026-77310). For a host name, `localhost` included, deserialization fails with an `InvalidFormatException` (\"Not a valid IP address string literal\"). This also hits values Jackson wrote itself: an address that carries a name, such as `InetAddress.getLoopbackAddress()`, is written as `\"localhost\"`. To make Jackson write the numeric form, use `@JsonFormat(shape = JsonFormat.Shape.NUMBER)` on the property, or the same format through `configOverride(InetAddress.class)`. To keep accepting host names, hold the value as a `String` and call `InetAddress.getByName()` where you use it. A `DeserializationProblemHandler` whose `handleWeirdStringValue` does that lookup also works, but brings back the exposure the fix closes for untrusted input."
   - cve: CVE-2026-83557
     upstream_fix_url: https://github.com/FasterXML/jackson-databind/commit/eb3b7fc0f9c0d27f471550ac3316b17d1987388f
     advisory_url: https://nvd.nist.gov/vuln/detail/CVE-2026-83557
@@ -114,12 +114,20 @@ fixes:
     basis: adapted
     artifacts:
       - com.fasterxml.jackson.core:jackson-core
-    note: New in this release; ported onto 2.14.3; fixed at 2.14.3.1-backpatch-00014 (backpatch-jackson-core@5b297f9).
+    note: Carried from 2.14.3.1-backpatch-00014; ported onto 2.14.3; fixed at 2.14.3.1-backpatch-00014 (backpatch-jackson-core@5b297f9).
+  - cve: CVE-2026-110879
+    upstream_fix_url: https://github.com/FasterXML/jackson-databind/compare/9e7c79ca2731d5c95e3d505110427435c02d9868~1...fb385e584ea99629baf2649ba7d4741b9afa1415
+    advisory_url: https://nvd.nist.gov/vuln/detail/CVE-2026-110879
+    patch_commit_url: https://github.com/moderne-backpatch-alliance/backpatch-jackson-databind/compare/7a39184~1...50866ee
+    basis: adapted
+    artifacts:
+      - com.fasterxml.jackson.core:jackson-databind
+    note: New in this release; ported onto 2.14.3; fixed at 2.14.3.1-backpatch-00015 (backpatch-jackson-databind@7a39184..50866ee).
 tests:
-  commit: 5b297f9007e9fb96d8019405a0995e0eb7d9620d
-  command: mvn -B -T1  -Dmaven.test.failure.ignore=true clean test
-  runtime: openjdk version 1.8.0_382, Apache Maven 3.9.16
-  report: jackson-core-2.14.3.1-backpatch-00014-tests.zip
-  report_sha256: a22b1829893ca79a32192ad72ae33f9acb22bd4bc1678adf6e3593e27a5af81e
+  commit: 5115bf9988740df44c150b55b5b97e967608bc8e
+  command: none in this repository
+  runtime: none, no build or test ran for this release
+  report: jackson-databind-2.14.3.1-backpatch-00015-tests.zip
+  report_sha256: 881d1d42ed90659ea7a0510723aefd4f60a413bfdcf489536d74db683318100b
   result: pass
-  note: 121356 tests at the patch commit, 16 of them skipped by the suite, 0 failed, 0 errors.
+  note: this release changes only the versions this repository pins, nothing ran here; its test provenance is CVE-2026-110879 carried by moderne-backpatch-alliance/backpatch-jackson-databind at v2.14.3.1-backpatch-00015, whose .backpatch/patch-evidence.yaml records the tests that ran
