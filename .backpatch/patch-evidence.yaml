@@ -1,6 +1,6 @@
 schema: osera-patch-evidence/0.1.0
 producer: moderne
-release: 2.15.4.1-backpatch-00026
+release: 2.15.4.1-backpatch-00027
 baseline: v2.15.4+backpatch.baseline
 fixes:
   - cve: CVE-2026-18401
@@ -138,7 +138,7 @@ fixes:
     basis: adapted
     artifacts:
       - com.fasterxml.jackson.core:jackson-databind
-    note: Carried from 2.15.4.1-backpatch-00017; ported onto 2.15.4; fixed at 2.15.4.1-backpatch-00017 (backpatch-jackson-databind@f94825e).
+    note: "Carried from 2.15.4.1-backpatch-00017; ported onto 2.15.4; fixed at 2.15.4.1-backpatch-00017 (backpatch-jackson-databind@f94825e). Affects you if you read an `InetSocketAddress` with a host name from JSON. jackson-databind no longer looks up host names when it deserializes an `InetSocketAddress` (CVE-2026-54514): a value with a host name, such as `\"localhost:8080\"`, comes back unresolved, while one with an IP address comes back resolved. On an unresolved address, `getAddress()` returns null, connecting a `Socket` throws `UnknownHostException` and connecting a `SocketChannel` throws `UnresolvedAddressException`. Resolve the address yourself where you use it: `new InetSocketAddress(addr.getHostString(), addr.getPort())` does the lookup at that point."
   - cve: CVE-2026-77310
     upstream_fix_url: https://github.com/FasterXML/jackson-databind/commit/2fc7bd9057dd051d7dea0e5fcad89822d0fa5ebd
     advisory_url: https://nvd.nist.gov/vuln/detail/CVE-2026-77310
@@ -146,7 +146,7 @@ fixes:
     basis: backport
     artifacts:
       - com.fasterxml.jackson.core:jackson-databind
-    note: Carried from 2.15.4.1-backpatch-00018; ported onto 2.15.4; fixed at 2.15.4.1-backpatch-00018 (backpatch-jackson-databind@bd8d428).
+    note: "Carried from 2.15.4.1-backpatch-00018; ported onto 2.15.4; fixed at 2.15.4.1-backpatch-00018 (backpatch-jackson-databind@bd8d428). Affects you if you read an `InetAddress` with a host name from JSON, including JSON that Jackson wrote. jackson-databind now deserializes an `InetAddress` only from an IPv4 or IPv6 address literal and no longer looks up host names (CVE-2026-77310). For a host name, `localhost` included, deserialization fails with an `InvalidFormatException` (\"Not a valid IP address string literal\"). This also hits values Jackson wrote itself: an address that carries a name, such as `InetAddress.getLoopbackAddress()`, is written as `\"localhost\"`. To make Jackson write the numeric form, use `@JsonFormat(shape = JsonFormat.Shape.NUMBER)` on the property, or the same format through `configOverride(InetAddress.class)`. To keep accepting host names, hold the value as a `String` and call `InetAddress.getByName()` where you use it. A `DeserializationProblemHandler` whose `handleWeirdStringValue` does that lookup also works, but brings back the exposure the fix closes for untrusted input."
   - cve: CVE-2026-18401
     upstream_fix_url: https://github.com/FasterXML/jackson-core/commit/b0c428e6f993e1b5ece5c1c3cb2523e887cd52cf
     advisory_url: https://nvd.nist.gov/vuln/detail/CVE-2026-18401
@@ -189,7 +189,7 @@ fixes:
     basis: adapted
     artifacts:
       - com.fasterxml.jackson.dataformat:jackson-dataformat-cbor
-    note: Carried from 2.15.4.1-backpatch-00023; ported onto 2.15.4; fixed at 2.15.4.1-backpatch-00023 (backpatch-jackson-dataformats-binary@2858f43).
+    note: Carried from 2.15.4.1-backpatch-00023; a superseded fix, ported onto 2.15.4 at 2.15.4.1-backpatch-00023 (backpatch-jackson-dataformats-binary@2858f43).
   - cve: CVE-2026-110879
     upstream_fix_url: https://github.com/FasterXML/jackson-databind/compare/9e7c79ca2731d5c95e3d505110427435c02d9868~1...f8f66a6c1febd1cf7ed29ab5e3d7abfa03f7a98f
     advisory_url: https://nvd.nist.gov/vuln/detail/CVE-2026-110879
@@ -197,7 +197,7 @@ fixes:
     basis: adapted
     artifacts:
       - com.fasterxml.jackson.core:jackson-databind
-    note: Carried from 2.15.4.1-backpatch-00024; ported onto 2.15.4; fixed at 2.15.4.1-backpatch-00024 (backpatch-jackson-databind@1c87599).
+    note: Carried from 2.15.4.1-backpatch-00024; a superseded fix, ported onto 2.15.4 at 2.15.4.1-backpatch-00024 (backpatch-jackson-databind@1c87599).
   - cve: CVE-2026-104895
     upstream_fix_url: https://github.com/FasterXML/jackson-dataformats-binary/commit/0a2cbbb693065ead271326f7eaaf9304c47941a2
     advisory_url: https://nvd.nist.gov/vuln/detail/CVE-2026-104895
@@ -206,10 +206,27 @@ fixes:
     artifacts:
       - com.fasterxml.jackson.dataformat:jackson-dataformat-smile
     note: Carried from 2.15.4.1-backpatch-00025; ported onto 2.15.4; fixed at 2.15.4.1-backpatch-00025 (backpatch-jackson-dataformats-binary@e708bdb).
+  - cve: CVE-2026-106554
+    upstream_fix_url: https://github.com/FasterXML/jackson-dataformats-binary/commit/5455b685970c068b33d706878922572e4a61e9ae
+    advisory_url: https://nvd.nist.gov/vuln/detail/CVE-2026-106554
+    patch_commit_url: https://github.com/moderne-backpatch-alliance/backpatch-jackson-dataformats-binary/commit/2858f43
+    basis: adapted
+    artifacts:
+      - com.fasterxml.jackson.dataformat:jackson-dataformat-cbor
+    note: Carried from 2.15.4.1-backpatch-00026; ported onto 2.15.4; fixed at 2.15.4.1-backpatch-00026 (backpatch-jackson-dataformats-binary@2858f43).
+  - cve: CVE-2026-110879
+    upstream_fix_url: https://github.com/FasterXML/jackson-databind/commit/fb385e584ea99629baf2649ba7d4741b9afa1415
+    advisory_url: https://nvd.nist.gov/vuln/detail/CVE-2026-110879
+    patch_commit_url: https://github.com/moderne-backpatch-alliance/backpatch-jackson-databind/commit/485f919
+    basis: adapted
+    artifacts:
+      - com.fasterxml.jackson.core:jackson-databind
+    note: New in this release; ported onto 2.15.4; fixed at 2.15.4.1-backpatch-00027 (backpatch-jackson-databind@485f919).
 tests:
-  commit: a5e6c431e841fc08c5dd6eae1fe0635fe8f770ae
+  commit: d5b398cbb2c0ed8982deab117edf7184a7fddf52
   command: none in this repository
   runtime: none, no build or test ran for this release
-  report: carried, see the evidence of the release named in the note
+  report: jackson-databind-2.15.4.1-backpatch-00027-tests.zip
+  report_sha256: efe9c953dc3a4c3abe707b062293826015bf744fd1768d62346364a496da7c7d
   result: pass
-  note: "this release is a tooling update, it carries no new fix, nothing ran here; its test provenance is tooling-2026-12-07-jackson-2.15: a tooling update of moderne-backpatch-alliance/backpatch-jackson-bom at v2.15.4.1-backpatch-00025, whose .backpatch/patch-evidence.yaml says what ran"
+  note: this release changes only the versions this repository pins, nothing ran here; its test provenance is CVE-2026-110879 carried by moderne-backpatch-alliance/backpatch-jackson-databind at v2.15.4.1-backpatch-00027, whose .backpatch/patch-evidence.yaml records the tests that ran
